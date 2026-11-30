@@ -42,11 +42,18 @@ const dark = (hex) => {
   return 0.2126 * (v >> 16) + 0.7152 * ((v >> 8) & 255) + 0.0722 * (v & 255) < 70;
 };
 const tech = (k) => ({ title: k, path: LOGOS.tech[k].path, color: dark(LOGOS.tech[k].hex) ? T.fg : `#${LOGOS.tech[k].hex}` });
-const stroke = (title, d) => ({ title, inner: `<path d="${d}" fill="none" stroke="${T.pink}" stroke-width="2"/>` });
-const CONTACT = [
-  ...['linkedin', 'x', 'instagram', 'github'].map((k) => ({ title: k, path: LOGOS.social[k], color: T.pink })),
-  stroke('email: hello@buildwithshivam.in', 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 7l9 6 9-6'),
-  stroke('buildwithshivam.in', 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'),
+const stroke = (d) => `<path d="${d}" fill="none" stroke="${T.pink}" stroke-width="2"/>`;
+const fill = (d) => `<path d="${d}" fill="${T.pink}"/>`;
+
+/** The contact links. A logo inside the terminal can't link anywhere (GitHub shows the SVG as
+ * one image), so the README puts these under it, each its own image and link. */
+export const CONTACT = [
+  { id: 'linkedin', title: 'LinkedIn', href: 'https://www.linkedin.com/in/shivam-sangwan-414510173', inner: fill(LOGOS.social.linkedin) },
+  { id: 'x', title: 'X', href: 'https://x.com/duxtsx', inner: fill(LOGOS.social.x) },
+  { id: 'instagram', title: 'Instagram', href: 'https://www.instagram.com/dux.tsx/', inner: fill(LOGOS.social.instagram) },
+  { id: 'github', title: 'GitHub', href: 'https://github.com/duxop', inner: fill(LOGOS.social.github) },
+  { id: 'email', title: 'Email: hello@buildwithshivam.in', href: 'mailto:hello@buildwithshivam.in', inner: stroke('M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 7l9 6 9-6') },
+  { id: 'web', title: 'buildwithshivam.in', href: 'https://buildwithshivam.in', inner: stroke('M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18') },
 ];
 
 /** The whole session at a width of `cols` characters; under 60 the card stacks. */
@@ -114,7 +121,7 @@ export const session = (cols) => {
     { icons: STACK.map(tech) },
     { gap: true },
     { cmd: 'contact' },
-    { icons: CONTACT, size: 24 },
+    { out: [['↓ ', 'p b'], [narrow ? 'tap a logo under this window' : 'click a logo under this window: LinkedIn, X, Instagram, GitHub, email', 'd']] },
     { gap: true },
     { prompt: true, cursor: true, note: narrow ? '# tap: the website' : '# click anywhere to open buildwithshivam.in' },
   ];

@@ -178,6 +178,16 @@ ${keys.join('\n')}</style>
 `;
 }
 
+/** A square tile with one logo on it, for a link under the terminal. */
+export function tile({ title, inner }) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="${esc(title)}">
+<title>${esc(title)}</title>
+<rect x=".5" y=".5" width="47" height="47" rx="11" fill="${T.bg}" stroke="${T.line}"/>
+<svg x="12" y="12" width="24" height="24" viewBox="0 0 24 24">${inner}</svg>
+</svg>
+`;
+}
+
 /** A big pill with a play mark, for the link to the real terminal. */
 export function button({ label, sub, bg = T.purple, fg = T.bg }) {
   const W = 340;

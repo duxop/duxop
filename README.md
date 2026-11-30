@@ -5,6 +5,15 @@
 <a href="https://buildwithshivam.in">
 <picture>
   <source media="(max-width: 600px)" srcset="img/terminal-narrow.svg">
-  <img src="img/terminal.svg" alt="A terminal session. whoami: Shivam Sangwan, full-stack software engineer: I build the whole system, from the database to the deploy. show work: Crusher ERP and ClinicXpert in production, Shelfstack in build, with their lines of code. Then the lines by language, the stack and how to reach me.">
+  <img src="img/terminal.svg" alt="A terminal runs fastfetch: Shivam Sangwan, full-stack software engineer, building software since 2022, BITS Pilani. Then his three projects with their lines of code, the lines by language and his GitHub commits, and his stack as logos. His contact links are under it.">
 </picture>
 </a>
+
+<p align="center">
+  <a href="https://www.linkedin.com/in/shivam-sangwan-414510173"><img src="img/contact-linkedin.svg" width="48" alt="LinkedIn"></a>
+  <a href="https://x.com/duxtsx"><img src="img/contact-x.svg" width="48" alt="X"></a>
+  <a href="https://www.instagram.com/dux.tsx/"><img src="img/contact-instagram.svg" width="48" alt="Instagram"></a>
+  <a href="https://github.com/duxop"><img src="img/contact-github.svg" width="48" alt="GitHub"></a>
+  <a href="mailto:hello@buildwithshivam.in"><img src="img/contact-email.svg" width="48" alt="Email hello@buildwithshivam.in"></a>
+  <a href="https://buildwithshivam.in"><img src="img/contact-web.svg" width="48" alt="buildwithshivam.in"></a>
+</p>

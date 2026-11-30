@@ -1,0 +1,50 @@
+# A visitor types a command as an issue title ("$ show work"). This job prints the answer on the
+# profile README, replies on the issue and closes it. The title is untrusted: it goes to the
+# script through an environment variable, never into a shell command.
+name: terminal
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+# One answer at a time, so two commands never push over each other.
+concurrency:
+  group: terminal
+  cancel-in-progress: false
+
+jobs:
+  answer:
+    if: startsWith(github.event.issue.title, '$')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run the command
+        env:
+          TITLE: ${{ github.event.issue.title }}
+          LOGIN: ${{ github.event.issue.user.login }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: node terminal/run.mjs
+
+      - name: Put the answer on the README
+        env:
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add README.md img
+          git commit -m "terminal: answer #$ISSUE"
+          git push
+
+      - name: Reply and close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body-file reply.md
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY"

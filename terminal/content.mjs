@@ -1,131 +1,121 @@
-// What the README's terminal shows: one session that runs whoami, show work, show lines,
-// show stack and contact. The facts are the ones on buildwithshivam.in (the portfolio repo's
-// content/site.ts and content/home.ts); the line counts come from lines.json.
+// What the README's terminal shows, as a fastfetch card and four commands. The facts are the ones on
+// buildwithshivam.in (the portfolio repo's content/site.ts, home.ts and resume.ts); the counts come
+// from lines.json (count-lines.mjs and count-commits.mjs), the logos from logos.json (Simple Icons, CC0).
 import { readFileSync } from 'node:fs';
+import { T } from './svg.mjs';
 
-const L = JSON.parse(readFileSync(new URL('./lines.json', import.meta.url), 'utf8'));
+const json = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8'));
+const L = json('./lines.json');
+const LOGOS = json('./logos.json');
 const fmt = (n) => n.toLocaleString('en-US');
 
-const SITE = 'buildwithshivam.in';
 const PROJECTS = [
-  {
-    slug: 'crusher-erp',
-    cls: 'c1',
-    status: 'in production · runs 24/7',
-    steps: ['database', 'api', 'web app', 'live'],
-    about:
-      'Billing and ERP for a stone-crusher site. Weighbridge readings, GST invoices, payments and a ledger in one system.',
-    facts: ['955 tests'],
-  },
-  {
-    slug: 'clinicxpert',
-    cls: 'c2',
-    status: 'in production · 7 clinics',
-    steps: ['database', 'api', 'web app', 'live'],
-    about: "Clinic management, live. From the front desk to the doctor's room, one system instead of five.",
-    facts: ['7 clinics live'],
-  },
-  {
-    slug: 'shelfstack',
-    cls: 'c3',
-    status: 'in build · on my phone every day',
-    steps: ['database', 'ios app', 'widgets'],
-    next: 'app store',
-    about:
-      "An iPhone app for the things in a routine that run out: supplements, skincare and check-ups. It reminds you, counts what's left and warns you before you run out.",
-    facts: ['452 tests', '0 servers'],
-  },
+  { slug: 'crusher-erp', cls: 'c1', live: true, tag: 'runs 24/7' },
+  { slug: 'clinicxpert', cls: 'c2', live: true, tag: '7 clinics' },
+  { slug: 'shelfstack', cls: 'c3', live: false, tag: 'on my phone every day' },
 ];
 
 const STACK = [
-  ['frontend', 'Next.js · React · JavaScript · Tailwind · TanStack · shadcn/ui · three.js'],
-  ['backend', 'Node.js · Express · TypeScript · Zod · Socket.IO · JWT · WhatsApp · Razorpay'],
-  ['data', 'PostgreSQL · Prisma · Databricks · Python'],
-  ['devops', 'GitHub Actions · Docker · Terraform · AWS · GCP · Cloudflare · Nginx · Vitest'],
-  ['ios', 'Swift 6 · GRDB'],
+  'nextdotjs', 'react', 'typescript', 'javascript', 'tailwindcss', 'reactquery', 'shadcnui', 'threedotjs',
+  'nodedotjs', 'express', 'zod', 'socketdotio', 'jsonwebtokens', 'postgresql', 'prisma', 'python',
+  'databricks', 'swift', 'githubactions', 'docker', 'terraform', 'amazonwebservices', 'googlecloud',
+  'cloudflare', 'nginx', 'vitest', 'whatsapp', 'razorpay',
 ];
 
-const CONTACT = [
-  ['web', SITE],
-  ['email', 'hello@buildwithshivam.in'],
-  ['linkedin', 'linkedin.com/in/shivam-sangwan-414510173'],
-  ['x', 'x.com/duxtsx'],
-  ['github', 'github.com/duxop'],
-  ['résumé', `${SITE}/shivam-sangwan-resume.pdf`],
-];
+const ART = [' ███████  ███████', '██       ██      ', ' ██████   ██████ ', '      ██       ██', '███████  ███████ '];
 
-/** Breaks text into lines of at most `cols` characters; lines after the first get `indent`. */
-const wrap = (text, cols, indent = '', first = indent) => {
+/** Breaks text into lines of at most `cols` characters. */
+const wrap = (text, cols) => {
   const out = [];
-  let line = first;
+  let line = '';
   for (const word of text.split(' ')) {
-    const pre = line.trim() ? line + ' ' : line;
-    if ((pre + word).length > cols && line.trim()) {
+    if (line && (line + ' ' + word).length > cols) {
       out.push(line);
-      line = indent + word;
-    } else line = pre + word;
+      line = word;
+    } else line = line ? `${line} ${word}` : word;
   }
-  out.push(line);
-  return out;
+  return [...out, line];
 };
 
-/** A label in a column, then its value; a value too long for the line goes under it. */
-const kv = (key, value, cols, w = 10) =>
-  w + value.length <= cols ? [[[key.padEnd(w), 'd'], [value]]] : [[[key, 'd']], '  ' + value];
-
-const BAR = 18;
-const bar = (lang, n) => {
-  const cells = Math.max(1, Math.round((n / L.total) * BAR));
-  return [[lang.padEnd(12)], ['█'.repeat(cells), 'h'], ['░'.repeat(BAR - cells), 'd'], [fmt(n).padStart(9)]];
+const dark = (hex) => {
+  const v = parseInt(hex, 16);
+  return 0.2126 * (v >> 16) + 0.7152 * ((v >> 8) & 255) + 0.0722 * (v & 255) < 70;
 };
-const byLanguage = (top) => {
-  const all = Object.entries(L.languages);
-  const rest = all.slice(top - 1).reduce((s, [, n]) => s + n, 0);
-  return all.length <= top ? all : [...all.slice(0, top - 1), ['other', rest]];
-};
-
-const checks = (p) => [
-  [' '],
-  ...p.steps.flatMap((s) => [['✓', 'k'], [` ${s} `]]),
-  ...(p.next ? [['○', 'd'], [` ${p.next}`, 'd']] : []),
+const tech = (k) => ({ title: k, path: LOGOS.tech[k].path, color: dark(LOGOS.tech[k].hex) ? T.fg : `#${LOGOS.tech[k].hex}` });
+const stroke = (title, d) => ({ title, inner: `<path d="${d}" fill="none" stroke="${T.pink}" stroke-width="2"/>` });
+const CONTACT = [
+  ...['linkedin', 'x', 'instagram', 'github'].map((k) => ({ title: k, path: LOGOS.social[k], color: T.pink })),
+  stroke('email: hello@buildwithshivam.in', 'M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM3 7l9 6 9-6'),
+  stroke('buildwithshivam.in', 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18'),
 ];
 
-/** Each command, and the lines it prints at a width of `cols` characters. */
-const commands = {
-  whoami: (cols) => [
-    [['shivam sangwan'], [' · full-stack software engineer', 'd']],
-    ...wrap('I build the whole system, from the database to the deploy.', cols),
-    ...wrap('And I learn how the business works first, so the software fits the way people actually work.', cols).map((l) => [[l, 'd']]),
-  ],
-  'show work': (cols) =>
-    PROJECTS.flatMap((p, i) => [
-      ...(i ? [''] : []),
-      [[p.slug.padEnd(14), p.cls], [p.status, 'd']],
-      checks(p),
-      ...wrap(p.about, cols, '  '),
-      [['  ' + [`${fmt(L.projects[p.slug])} lines`, ...p.facts].join(' · '), 'd']],
-      [['  → ', 'd'], [`${SITE}/work/${p.slug}`, 'h']],
-    ]),
-  'show lines': () => [
-    ...byLanguage(6).map(([l, n]) => bar(l, n)),
-    [['─'.repeat(BAR + 21), 'd']],
-    [['total'.padEnd(12)], [fmt(L.total), 'h'], [` lines in ${PROJECTS.length} projects`, 'd']],
-  ],
-  'show stack': (cols) =>
-    STACK.flatMap(([layer, tools]) => {
-      const [first = '', ...rest] = wrap(tools, cols, ' '.repeat(10));
-      return [[[layer.padEnd(10), 'd'], [first.slice(10)]], ...rest];
-    }),
-  contact: (cols) => CONTACT.flatMap(([k, v]) => kv(k, v, cols)),
-};
+/** The whole session at a width of `cols` characters; under 60 the card stacks. */
+export const session = (cols) => {
+  const narrow = cols < 60;
+  const keyW = 11;
+  const valueCols = cols - keyW - (narrow ? 0 : 22);
+  const [topLang, topN] = Object.entries(L.languages)[0];
+  const kv = [
+    ['role', 'full-stack software engineer'],
+    ['builds', 'the whole system, database to deploy'],
+    ['building', 'software since 2022'],
+    ['education', 'BITS Pilani · B.E. Mechanical + M.Sc. Physics, 2023'],
+    ['work', '2 in production · 1 in build'],
+    ['commits', `${fmt(L.commits.total)} on GitHub · ${fmt(L.commits.year)} in the last 12 months`],
+    ['code', `${fmt(L.total)} lines · ${Math.round((topN / L.total) * 100)}% ${topLang}`],
+    ['site', 'buildwithshivam.in'],
+  ];
+  const rows = [
+    [['shivam', 'p b'], ['@', 'd'], ['buildwithshivam', 'v b']],
+    [['─'.repeat(22), 'd']],
+    ...kv.flatMap(([k, v]) =>
+      wrap(v, valueCols).map((part, i) => [[(i ? '' : k).padEnd(keyW), 'k b'], [part]]),
+    ),
+  ];
 
-/** The whole session, as the terminal's items, at a width of `cols` characters. */
-export const session = (cols) => [
-  ...Object.entries(commands).flatMap(([cmd, lines], i) => [
-    ...(i ? [{ gap: true }] : []),
-    { cmd },
-    ...lines(cols).map((l) => (l === '' ? { gap: true } : { out: l, wait: 0.05 })),
-  ]),
-  { gap: true },
-  { prompt: true, cursor: true },
-];
+  const langs = Object.entries(L.languages);
+  const top = langs.slice(0, 5);
+  const other = langs.slice(5).reduce((s, [, v]) => s + v, 0);
+  const meters = [...top, ['other', other]].map(([l, v]) => ({
+    meter: { label: l, frac: v / L.total, value: fmt(v) },
+  }));
+  const commitLines = narrow
+    ? [
+        { out: [['commits'.padEnd(12)], [fmt(L.commits.total), 'y b'], [' on GitHub', 'd']] },
+        { out: [[' '.repeat(12)], [fmt(L.commits.year), 'y b'], [' in the last 12 months', 'd']] },
+      ]
+    : [{ out: [['commits'.padEnd(12)], [fmt(L.commits.total), 'y b'], [' on GitHub · ', 'd'], [fmt(L.commits.year), 'y b'], [' in the last 12 months', 'd']] }];
+
+  return [
+    { cmd: 'fastfetch' },
+    { fetch: { art: ART, rows, stacked: narrow, swatches: [T.line, T.red, T.green, T.yellow, T.purple, T.pink, T.cyan, T.fg] } },
+    { gap: true },
+    { cmd: 'ls ~/work' },
+    ...PROJECTS.map((p) => ({
+      out: [
+        [`${p.slug}/`.padEnd(14), `${p.cls} b`],
+        [(p.live ? '● production' : '◐ in build').padEnd(15), p.live ? 'g' : 'y'],
+        [`${fmt(L.projects[p.slug])} lines`.padStart(13), 's'],
+        ...(narrow ? [] : [[`   ${p.tag}`, 'd']]),
+      ],
+      wait: 0.15,
+    })),
+    { gap: true },
+    { cmd: 'loc ~/work --by-language' },
+    {
+      panel: {
+        title: 'lines of code, by language',
+        color: T.green,
+        items: [...meters, { gap: true }, { out: [['total'.padEnd(12)], [fmt(L.total), 'y b'], [' lines in 3 projects', 'd']] }, ...commitLines],
+      },
+    },
+    { gap: true },
+    { cmd: 'stack --icons' },
+    { icons: STACK.map(tech) },
+    { gap: true },
+    { cmd: 'contact' },
+    { icons: CONTACT, size: 24 },
+    { gap: true },
+    { prompt: true, cursor: true, note: narrow ? '# tap: the website' : '# click anywhere to open buildwithshivam.in' },
+  ];
+};

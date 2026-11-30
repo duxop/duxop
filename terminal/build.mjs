@@ -9,25 +9,10 @@ mkdirSync(IMG, { recursive: true });
 const save = (name, svg) => writeFileSync(new URL(name, IMG), svg);
 
 const label =
-  'A terminal session. whoami: Shivam Sangwan, full-stack software engineer: I build the whole system, from the database to the deploy. show work: Crusher ERP and ClinicXpert in production, Shelfstack in build, with their lines of code. Then the lines by language, the stack and how to reach me.';
+  'A terminal runs fastfetch: Shivam Sangwan, full-stack software engineer, building software since 2022, BITS Pilani. Then his three projects with their lines of code, the lines by language and his GitHub commits, his stack as logos, and his social links.';
+const title = 'shivam@buildwithshivam: ~';
 
-save(
-  'terminal.svg',
-  terminal({
-    cols: 100,
-    panes: [{ items: session(100) }],
-    status: { left: '[duxop] 0:shell*', right: 'click to visit buildwithshivam.in ↗' },
-    label,
-  }),
-);
-save(
-  'terminal-narrow.svg',
-  terminal({
-    cols: 46,
-    panes: [{ items: session(46) }],
-    status: { left: '[duxop] 0:shell*', right: 'tap to visit the site ↗' },
-    label,
-  }),
-);
+save('terminal.svg', terminal({ cols: 100, items: session(100), label, title }));
+save('terminal-narrow.svg', terminal({ cols: 46, items: session(46), label, title }));
 save('play.svg', button({ label: 'Play with it', sub: 'type in the real terminal' }));
 console.log('img/terminal.svg, img/terminal-narrow.svg, img/play.svg');

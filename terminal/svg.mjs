@@ -29,6 +29,23 @@ text{font-family:J,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-siz
 @keyframes blink{50%{opacity:0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}`;
 
+/** A big yellow pill with a play mark, for the link to the real terminal. */
+export function button({ label, sub }) {
+  const W = 340;
+  const H = 72;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
+<title>${esc(label)}</title>
+<style>@font-face{font-family:J;src:url(data:font/woff2;base64,${FONT}) format('woff2')}
+text{font-family:J,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;fill:#0a0c11}</style>
+<rect width="${W}" height="${H}" rx="${H / 2}" fill="#ffd166"/>
+<circle cx="38" cy="36" r="20" fill="#0a0c11"/>
+<path d="M32 26 L48 36 L32 46 Z" fill="#ffd166"/>
+<text x="72" y="34" font-size="22">${esc(label)}</text>
+<text x="72" y="54" font-size="12" opacity=".7">${esc(sub)}</text>
+</svg>
+`;
+}
+
 /**
  * Renders panes of items: {cmd}, {out, wait?}, {gap}, {prompt, cursor?}. Each pane has `items` and
  * an optional `start` in seconds. `layout` is 'split' (side by side) or 'stack'.

@@ -1,4 +1,4 @@
-# Counts the owner's lines and commits, draws the README's terminal again and commits it. Then it
+# Counts the owner's lines and commits in the repos, draws the README's terminal again and commits it. Then it
 # rebuilds buildwithshivam.in, whose terminal page reads the same terminal/lines.json.
 # Start it by hand: Actions → count → Run workflow, or `gh workflow run count.yml`.
 #
@@ -35,11 +35,6 @@ jobs:
             if [[ $entry == *=* ]]; then args+=("${entry%%=*}=$RUNNER_TEMP/$i"); else args+=("$RUNNER_TEMP/$i"); fi
           done
           node terminal/count-lines.mjs "${args[@]}"
-
-      - name: Count the commits
-        env:
-          GH_TOKEN: ${{ secrets.COUNT_TOKEN }}
-        run: node terminal/count-commits.mjs
 
       - name: Draw the terminal and commit it
         run: |

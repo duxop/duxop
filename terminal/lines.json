@@ -1,20 +1,27 @@
 {
-  "counted": "2026-11-30",
-  "total": 203435,
+  "total": 328753,
+  "repos": 8,
+  "yearAdded": 417765,
   "projects": {
-    "crusher-erp": 96971,
-    "clinicxpert": 72802,
-    "shelfstack": 33662
+    "crusher-erp": 147803,
+    "clinicxpert": 98189,
+    "shelfstack": 61948
   },
   "languages": {
-    "TypeScript": 157072,
-    "Swift": 32919,
-    "SQL": 6059,
-    "Prisma": 3221,
-    "Terraform": 2174,
-    "CSS": 1338,
-    "JavaScript": 340,
-    "Shell": 312
+    "TypeScript": 173177,
+    "Markdown": 74529,
+    "Swift": 37151,
+    "HTML": 7041,
+    "SQL": 7008,
+    "CSS": 6420,
+    "JSON": 5243,
+    "Prisma": 3667,
+    "Python": 3605,
+    "Terraform": 3371,
+    "other": 2568,
+    "YAML": 2351,
+    "JavaScript": 2274,
+    "Shell": 348
   },
   "commits": {
     "total": 1331,

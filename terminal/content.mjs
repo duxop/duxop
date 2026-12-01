@@ -90,8 +90,12 @@ export const session = (cols) => {
     ? [
         { out: [['commits'.padEnd(12)], [fmt(L.commits.total), 'y b'], [' on GitHub', 'd']] },
         { out: [[' '.repeat(12)], [fmt(L.commits.year), 'y b'], [' in the last 12 months', 'd']] },
+        { out: [[' '.repeat(12)], [fmt(L.yearAdded), 'y b'], [' lines in 12 months', 'd']] },
       ]
-    : [{ out: [['commits'.padEnd(12)], [fmt(L.commits.total), 'y b'], [' on GitHub · ', 'd'], [fmt(L.commits.year), 'y b'], [' in the last 12 months', 'd']] }];
+    : [
+        { out: [['commits'.padEnd(12)], [fmt(L.commits.total), 'y b'], [' on GitHub · ', 'd'], [fmt(L.commits.year), 'y b'], [' in the last 12 months', 'd']] },
+        { out: [[' '.repeat(12)], [fmt(L.yearAdded), 'y b'], [' lines in the last 12 months', 'd']] },
+      ];
 
   return [
     { cmd: 'fastfetch' },
@@ -111,9 +115,9 @@ export const session = (cols) => {
     { cmd: 'loc ~/work --by-language' },
     {
       panel: {
-        title: 'lines of code, by language',
+        title: 'my lines, by language',
         color: T.green,
-        items: [...meters, { gap: true }, { out: [['total'.padEnd(12)], [fmt(L.total), 'y b'], [' lines in 3 projects', 'd']] }, ...commitLines],
+        items: [...meters, { gap: true }, { out: [['total'.padEnd(12)], [fmt(L.total), 'y b'], [` lines in ${L.repos} repos`, 'd']] }, ...commitLines],
       },
     },
     { gap: true },

@@ -1,0 +1,60 @@
+# Counts the owner's lines and commits, draws the README's terminal again and commits it. Then it
+# rebuilds buildwithshivam.in, whose terminal page reads the same terminal/lines.json.
+# Start it by hand: Actions → count → Run workflow, or `gh workflow run count.yml`.
+#
+# Secrets: COUNT_TOKEN (read-only token for the private repos), COUNT_REPOS (the repos, one
+# `slug=owner/name` or `owner/name` per line), OWNER_EMAIL, VERCEL_DEPLOY_HOOK.
+# This repo is public, so its logs are public: the repo list is a secret, and every name is masked.
+name: count
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  count:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Count the lines
+        env:
+          TOKEN: ${{ secrets.COUNT_TOKEN }}
+          REPOS: ${{ secrets.COUNT_REPOS }}
+          OWNER_EMAIL: ${{ secrets.OWNER_EMAIL }}
+        run: |
+          # count-lines.mjs reads the owner from each repo's `git config user.email`.
+          git config --global user.email "$OWNER_EMAIL"
+          args=()
+          i=0
+          for entry in $REPOS; do
+            i=$((i + 1))
+            repo=${entry#*=}
+            echo "::add-mask::${repo#*/}"
+            git clone --quiet --bare "https://x-access-token:$TOKEN@github.com/$repo.git" "$RUNNER_TEMP/$i"
+            if [[ $entry == *=* ]]; then args+=("${entry%%=*}=$RUNNER_TEMP/$i"); else args+=("$RUNNER_TEMP/$i"); fi
+          done
+          node terminal/count-lines.mjs "${args[@]}"
+
+      - name: Count the commits
+        env:
+          GH_TOKEN: ${{ secrets.COUNT_TOKEN }}
+        run: node terminal/count-commits.mjs
+
+      - name: Draw the terminal and commit it
+        run: |
+          node terminal/build.mjs
+          git add terminal/lines.json img
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit --quiet -m 'chore: count lines and commits' || echo 'No change in the counts.'
+          git push --quiet
+
+      # The site reads lines.json from raw.githubusercontent.com, which caches a file for about
+      # 5 minutes. Wait until it serves the new file, or the rebuild shows the old counts.
+      - name: Rebuild the site
+        env:
+          HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
+          RAW: https://raw.githubusercontent.com/${{ github.repository }}/${{ github.ref_name }}/terminal/lines.json
+        run: |
+          timeout 600 bash -c 'until curl -fsS "$RAW" | cmp -s - terminal/lines.json; do sleep 15; done'
+          curl -fsS -X POST "$HOOK" > /dev/null

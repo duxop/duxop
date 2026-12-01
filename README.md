@@ -5,7 +5,7 @@
 <a href="https://buildwithshivam.in">
 <picture>
   <source media="(max-width: 600px)" srcset="img/terminal-narrow.svg">
-  <img src="img/terminal.svg" alt="A terminal runs fastfetch: Shivam Sangwan, full-stack software engineer, building software since 2022, BITS Pilani. Then his three projects with their lines of code, the lines by language and his GitHub commits, and his stack as logos. His contact links are under it.">
+  <img src="img/terminal.svg" alt="A terminal runs fastfetch: Shivam Sangwan, full-stack software engineer, building software since 2022, BITS Pilani. Then his three projects with their lines of code, the lines by language and his commits, and his stack as logos. His contact links are under it.">
 </picture>
 </a>
 

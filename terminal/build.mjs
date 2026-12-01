@@ -9,7 +9,7 @@ mkdirSync(IMG, { recursive: true });
 const save = (name, svg) => writeFileSync(new URL(name, IMG), svg);
 
 const label =
-  'A terminal runs fastfetch: Shivam Sangwan, full-stack software engineer, building software since 2022, BITS Pilani. Then his three projects with their lines of code, the lines by language and his GitHub commits, his stack as logos, and his social links.';
+  'A terminal runs fastfetch: Shivam Sangwan, full-stack software engineer, building software since 2022, BITS Pilani. Then his three projects with their lines of code, the lines by language and his commits, his stack as logos, and his social links.';
 const title = 'shivam@buildwithshivam: ~';
 
 save('terminal.svg', terminal({ cols: 100, items: session(100), label, title }));

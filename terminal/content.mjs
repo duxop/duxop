@@ -1,6 +1,6 @@
 // What the README's terminal shows, as a fastfetch card and four commands. The facts are the ones on
 // buildwithshivam.in (the portfolio repo's content/site.ts, home.ts and resume.ts); the counts come
-// from lines.json (count-lines.mjs and count-commits.mjs), the logos from logos.json (Simple Icons, CC0).
+// from lines.json (count-lines.mjs), the logos from logos.json (Simple Icons, CC0).
 import { readFileSync } from 'node:fs';
 import { T } from './svg.mjs';
 
@@ -68,7 +68,7 @@ export const session = (cols) => {
     ['building', 'software since 2022'],
     ['education', 'BITS Pilani · B.E. Mechanical + M.Sc. Physics, 2023'],
     ['work', '2 in production · 1 in build'],
-    ['commits', `${fmt(L.commits.total)} on GitHub · ${fmt(L.commits.year)} in the last 12 months`],
+    ['commits', `${fmt(L.commits)} in ${L.repos} repos`],
     ['code', `${fmt(L.total)} lines · ${Math.round((topN / L.total) * 100)}% ${topLang}`],
     ['site', 'buildwithshivam.in'],
   ];
@@ -86,16 +86,10 @@ export const session = (cols) => {
   const meters = [...top, ['other', other]].map(([l, v]) => ({
     meter: { label: l, frac: v / L.total, value: fmt(v) },
   }));
-  const commitLines = narrow
-    ? [
-        { out: [['commits'.padEnd(12)], [fmt(L.commits.total), 'y b'], [' on GitHub', 'd']] },
-        { out: [[' '.repeat(12)], [fmt(L.commits.year), 'y b'], [' in the last 12 months', 'd']] },
-        { out: [[' '.repeat(12)], [fmt(L.yearAdded), 'y b'], [' lines in 12 months', 'd']] },
-      ]
-    : [
-        { out: [['commits'.padEnd(12)], [fmt(L.commits.total), 'y b'], [' on GitHub · ', 'd'], [fmt(L.commits.year), 'y b'], [' in the last 12 months', 'd']] },
-        { out: [[' '.repeat(12)], [fmt(L.yearAdded), 'y b'], [' lines in the last 12 months', 'd']] },
-      ];
+  const commitLines = [
+    { out: [['commits'.padEnd(12)], [fmt(L.commits), 'y b'], [` in ${L.repos} repos`, 'd']] },
+    { out: [[' '.repeat(12)], [fmt(L.yearAdded), 'y b'], [narrow ? ' lines in 12 months' : ' lines in the last 12 months', 'd']] },
+  ];
 
   return [
     { cmd: 'fastfetch' },

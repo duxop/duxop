@@ -188,19 +188,19 @@ export function tile({ title, inner }) {
 `;
 }
 
-/** A big pill with a play mark, for the link to the real terminal. */
+/** A small pill with a play mark, for the link to the real terminal. */
 export function button({ label, sub, bg = T.purple, fg = T.bg }) {
-  const W = 340;
-  const H = 72;
+  const H = 48;
+  const W = Math.ceil(48 + Math.max([...label].length * 9.6, [...sub].length * 6.6) + 22);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(label)}">
 <title>${esc(label)}</title>
 <style>@font-face{font-family:J;font-weight:700;src:url(data:font/woff2;base64,${F700}) format('woff2')}
 text{font-family:J,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:700;fill:${fg}}</style>
 <rect width="${W}" height="${H}" rx="${H / 2}" fill="${bg}"/>
-<circle cx="38" cy="36" r="20" fill="${fg}"/>
-<path d="M32 26 L48 36 L32 46 Z" fill="${bg}"/>
-<text x="72" y="34" font-size="22">${esc(label)}</text>
-<text x="72" y="54" font-size="12" opacity=".75">${esc(sub)}</text>
+<circle cx="24" cy="24" r="14" fill="${fg}"/>
+<path d="M20 17 L31 24 L20 31 Z" fill="${bg}"/>
+<text x="48" y="22" font-size="16">${esc(label)}</text>
+<text x="48" y="37" font-size="11" opacity=".75">${esc(sub)}</text>
 </svg>
 `;
 }

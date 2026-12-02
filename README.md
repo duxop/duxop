@@ -1,13 +1,13 @@
-<p align="center">
-  <a href="https://buildwithshivam.in/terminal"><img src="img/play.svg" width="340" alt="Play with it: type in the real terminal on buildwithshivam.in"></a>
-</p>
-
 <a href="https://buildwithshivam.in">
 <picture>
   <source media="(max-width: 600px)" srcset="img/terminal-narrow.svg">
-  <img src="img/terminal.svg" alt="A terminal runs fastfetch: Shivam Sangwan, full-stack software engineer, building software since 2022, BITS Pilani. Then his three projects with their lines of code, the lines by language and his commits, and his stack as logos. His contact links are under it.">
+  <img src="img/terminal.svg" width="100%" alt="A terminal runs fastfetch: Shivam Sangwan, full-stack software engineer, building software since 2022, BITS Pilani. Then his three projects with their lines of code, the lines by language and his commits, and his stack as logos. His contact links are under it.">
 </picture>
 </a>
+
+<p align="center">
+  <a href="https://buildwithshivam.in/terminal"><img src="img/play.svg" width="235" alt="Play with it: type in the real terminal on buildwithshivam.in"></a>
+</p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/shivam-sangwan-414510173"><img src="img/contact-linkedin.svg" width="48" alt="LinkedIn"></a>
